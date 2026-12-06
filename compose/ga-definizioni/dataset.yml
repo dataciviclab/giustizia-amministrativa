@@ -25,6 +25,12 @@ raw:
       primary: true
 
 support:
+  # Input del raw local_file: l'ensure lo costruisce prima del compose, così
+  # il compose è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
+  - type: dataset
+    name: ricorsi_tipo_decisione
+    config: ../../datasets/ga-ricorsi-tipo-decisione/dataset.yml
+    years: [2026]
   - type: dataset
     name: definiti
     config: ../../datasets/ga-ricorsi-definiti/dataset.yml

@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
 
 jobs:
   pipeline:
@@ -17,6 +22,11 @@ jobs:
     with:
       repo-slug: "giustizia-amministrativa"
       run-command: "make run-all && python -m pytest tests/ dashboard/tests -q"
+      detect-paths: "datasets compose"
+      # Il batch esegue solo i dataset/compose scelti: i test completi restano
+      # nel run pieno (schedule/dispatch vuoto), dove out/ è completo.
+      run-batch-command: "toolkit run --batch batch.txt"
+      datasets: ${{ inputs.datasets }}
     permissions:
       contents: write
       pull-requests: write

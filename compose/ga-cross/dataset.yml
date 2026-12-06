@@ -26,6 +26,12 @@ raw:
       primary: true
 
 support:
+  # Input del raw local_file: l'ensure lo costruisce prima del compose, così
+  # il compose è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
+  - type: dataset
+    name: ricorsi_pervenuti
+    config: ../../datasets/ga-ricorsi-pervenuti-class/dataset.yml
+    years: [2026]
   # Codelist sedi (nome canonico + tipo_sede): vive nel dataset che la possiede
   # ed e' esposta qui come file support, non con path hardcoded nel SQL.
   - type: file

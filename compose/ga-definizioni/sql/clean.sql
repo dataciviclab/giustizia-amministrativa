@@ -1,6 +1,6 @@
 -- Compose GA definizioni: mezzi di definizione per sede×anno
 -- Grano clean: anno × codice_sede × nome_sede
--- raw_input = ga_ricorsi_tipo_decisione (clean)
+-- support.ricorsi_tipo_decisione = tipo decisione (clean)
 -- support.definiti / support.sentenze_brevi per contesto esiti e mix brevi
 --
 -- NOTA rd_definiti: solo esiti definitori della codelist ga-ricorsi-definiti
@@ -20,7 +20,7 @@ WITH td AS (
         SUM(definiti_decreto_decisori) AS definiti_decreto_decisori,
         SUM(definiti_altri) AS definiti_altri,
         SUM(totale_definiti) AS totale_definiti
-    FROM raw_input
+    FROM read_parquet('{support.ricorsi_tipo_decisione.clean}')
     GROUP BY anno, codice_sede
 ),
 rd AS (

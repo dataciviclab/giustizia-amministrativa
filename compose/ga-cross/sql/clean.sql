@@ -1,6 +1,6 @@
 -- Compose GA: flusso pervenuti → definiti per sede/classificazione/anno
 -- Grano clean: anno × codice_sede × classificazione_ricorso
--- raw_input = pervenuti (parquet clean)
+-- support.ricorsi_pervenuti = pervenuti (clean)
 -- support.definiti / support.sentenze_brevi via read_parquet('{support.X.clean}')
 --
 -- NOTA: le sentenze entrano SOLO da ga_sentenze_brevi (ha classificazione).
@@ -32,7 +32,7 @@ WITH pervenuti_agg AS (
         nome_sede,
         classificazione_ricorso,
         SUM(numero_ricorsi) AS pervenuti
-    FROM raw_input
+    FROM read_parquet('{support.ricorsi_pervenuti.clean}')
     WHERE classificazione_ricorso IS NOT NULL
     GROUP BY anno, codice_sede, nome_sede, classificazione_ricorso
 ),

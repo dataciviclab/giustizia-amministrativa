@@ -16,22 +16,15 @@ dataset:
 # portano la decisione. Chiave = (codice_sede, numero_ricorso): il numero
 # ricorso NON e' unico tra sedi (38% di duplicati se usato da solo).
 # Copertura: 26.344 ricorsi su 29.029 (91%) hanno almeno un atto a valle.
-# Eseguire prima: toolkit run per openga-ricorsi-appalto, ga-sentenze,
-# ga-decreti, ga-ordinanze.
+# I dataset di input sono dichiarati in `support:` e vengono costruiti
+# automaticamente se mancano (ensure).
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: appalti
-      type: local_file
-      args:
-        path: "../../out/data/clean/openga_ricorsi_appalto/2026/openga_ricorsi_appalto_2026_clean.parquet"
-        filename: appalti.parquet
-      primary: true
+  enabled: false
 
 support:
-  # Input del raw local_file: l'ensure lo costruisce prima del compose, così
-  # il compose è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
   - type: dataset
     name: ricorsi_appalto
     config: ../../datasets/ga-ricorsi-appalto/dataset.yml
@@ -51,9 +44,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno
     - codice_sede

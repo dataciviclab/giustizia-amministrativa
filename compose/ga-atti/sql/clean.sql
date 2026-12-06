@@ -10,7 +10,7 @@
 -- righe con date invertite restano NULL invece di produrre durate negative
 -- (144 ordinanze e 2.410 decreti sul totale 2017-2026).
 WITH atti AS (
-    SELECT *, 'sentenza' AS tipo_atto FROM raw_input
+    SELECT *, 'sentenza' AS tipo_atto FROM read_parquet('{support.sentenze.clean}')
     UNION ALL
     SELECT *, 'ordinanza' AS tipo_atto FROM read_parquet('{support.ordinanze.clean}')
     UNION ALL

@@ -44,7 +44,7 @@ WITH gara AS (
             ELSE MIN(denominazione_amministrazione_appaltante)
         END AS denominazione_amministrazione_appaltante,
         MIN(data_deposito_ricorso) AS data_deposito_ricorso
-    FROM raw_input
+    FROM read_parquet('{support.ricorsi_appalto.clean}')
     GROUP BY codice_sede, numero_ricorso
 ),
 atti AS (

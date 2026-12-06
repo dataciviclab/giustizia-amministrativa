@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ricorsi-tipo-decisione"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-definiti-per-tipo-di-decisione
+        - cga-sicilia-ricorsi-definiti-per-tipo-di-decisione
+        - tar-abruzzo-l-aquila-ricorsi-definiti-per-tipo-di-decisione
+        - tar-abruzzo-pescara-ricorsi-definiti-per-tipo-di-decisione
+        - tar-basilicata-ricorsi-definiti-per-tipo-di-decisione
+        - tar-calabria-catanzaro-ricorsi-definiti-per-tipo-di-decisione
+        - tar-calabria-reggio-calabria-ricorsi-definiti-per-tipo-di-decisione
+        - tar-campania-napoli-ricorsi-definiti-per-tipo-di-decisione
+        - tar-campania-salerno-ricorsi-definiti-per-tipo-di-decisione
+        - tar-emilia-romagna-bologna-ricorsi-definiti-per-tipo-di-decisione
+        - tar-emilia-romagna-parma-ricorsi-definiti-per-tipo-di-decisione
+        - tar-friuli-venezia-giulia-ricorsi-definiti-per-tipo-di-decisione
+        - tar-lazio-latina-ricorsi-definiti-per-tipo-di-decisione
+        - tar-lazio-roma-ricorsi-definiti-per-tipo-di-decisione
+        - tar-liguria-ricorsi-definiti-per-tipo-di-decisione
+        - tar-lombardia-brescia-ricorsi-definiti-per-tipo-di-decisione
+        - tar-lombardia-milano-ricorsi-definiti-per-tipo-di-decisione
+        - tar-marche-ricorsi-definiti-per-tipo-di-decisione
+        - tar-molise-ricorsi-definiti-per-tipo-di-decisione
+        - tar-piemonte-ricorsi-definiti-per-tipo-di-decisione
+        - tar-puglia-bari-ricorsi-definiti-per-tipo-di-decisione
+        - tar-puglia-lecce-ricorsi-definiti-per-tipo-di-decisione
+        - tar-sardegna-ricorsi-definiti-per-tipo-di-decisione
+        - tar-sicilia-catania-ricorsi-definiti-per-tipo-di-decisione
+        - tar-sicilia-palermo-ricorsi-definiti-per-tipo-di-decisione
+        - tar-toscana-ricorsi-definiti-per-tipo-di-decisione
+        - tar-umbria-ricorsi-definiti-per-tipo-di-decisione
+        - tar-valle-d-aosta-ricorsi-definiti-per-tipo-di-decisione
+        - tar-veneto-ricorsi-definiti-per-tipo-di-decisione
+        - trga-bolzano-ricorsi-definiti-per-tipo-di-decisione
+        - trga-trento-ricorsi-definiti-per-tipo-di-decisione
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

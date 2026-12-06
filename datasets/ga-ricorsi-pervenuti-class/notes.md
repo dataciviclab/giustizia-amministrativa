@@ -42,7 +42,7 @@ frattura; per gli appalti usare `openga_ricorsi_appalto` /
 
 ## Volumi
 
-Serie storica completa nel clean anche con `years: [2026]` (prefetch multi-risorsa).
+Serie storica completa nel clean anche con `years: [2026]` (source CKAN multi-dataset).
 
 ## Join
 

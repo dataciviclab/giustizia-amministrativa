@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type sentenze-brevi"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - cga-sicilia-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-abruzzo-l-aquila-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-abruzzo-pescara-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-basilicata-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-calabria-catanzaro-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-calabria-reggio-calabria-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-campania-napoli-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-campania-salerno-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-emilia-romagna-bologna-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-emilia-romagna-parma-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-friuli-venezia-giulia-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-lazio-latina-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-lazio-roma-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-liguria-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-lombardia-brescia-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-lombardia-milano-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-marche-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-molise-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-piemonte-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-puglia-bari-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-puglia-lecce-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-sardegna-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-sicilia-catania-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-sicilia-palermo-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-toscana-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-umbria-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-valle-d-aosta-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - tar-veneto-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - trga-bolzano-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+        - trga-trento-ricorsi-definiti-con-sentenze-e-sentenze-brevi-per-classificazione
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

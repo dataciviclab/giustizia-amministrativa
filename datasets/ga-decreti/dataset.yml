@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type decreti"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-decreti
+        - cga-sicilia-decreti
+        - tar-abruzzo-l-aquila-decreti
+        - tar-abruzzo-pescara-decreti
+        - tar-basilicata-decreti
+        - tar-calabria-catanzaro-decreti
+        - tar-calabria-reggio-calabria-decreti
+        - tar-campania-napoli-decreti
+        - tar-campania-salerno-decreti
+        - tar-emilia-romagna-bologna-decreti
+        - tar-emilia-romagna-parma-decreti
+        - tar-friuli-venezia-giulia-decreti
+        - tar-lazio-latina-decreti
+        - tar-lazio-roma-decreti
+        - tar-liguria-decreti
+        - tar-lombardia-brescia-decreti
+        - tar-lombardia-milano-decreti
+        - tar-marche-decreti
+        - tar-molise-decreti
+        - tar-piemonte-decreti
+        - tar-puglia-bari-decreti
+        - tar-puglia-lecce-decreti
+        - tar-sardegna-decreti
+        - tar-sicilia-catania-decreti
+        - tar-sicilia-palermo-decreti
+        - tar-toscana-decreti
+        - tar-umbria-decreti
+        - tar-valle-d-aosta-decreti
+        - tar-veneto-decreti
+        - trga-bolzano-decreti
+        - trga-trento-decreti
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

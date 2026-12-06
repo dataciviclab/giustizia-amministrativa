@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ricorsi-pervenuti-class"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-pervenuti-per-classificazione
+        - cga-sicilia-ricorsi-pervenuti-per-classificazione
+        - tar-abruzzo-l-aquila-ricorsi-pervenuti-per-classificazione
+        - tar-abruzzo-pescara-ricorsi-pervenuti-per-classificazione
+        - tar-basilicata-ricorsi-pervenuti-per-classificazione
+        - tar-calabria-catanzaro-ricorsi-pervenuti-per-classificazione
+        - tar-calabria-reggio-calabria-ricorsi-pervenuti-per-classificazione
+        - tar-campania-napoli-ricorsi-pervenuti-per-classificazione
+        - tar-campania-salerno-ricorsi-pervenuti-per-classificazione
+        - tar-emilia-romagna-bologna-ricorsi-pervenuti-per-classificazione
+        - tar-emilia-romagna-parma-ricorsi-pervenuti-per-classificazione
+        - tar-friuli-venezia-giulia-ricorsi-pervenuti-per-classificazione
+        - tar-lazio-latina-ricorsi-pervenuti-per-classificazione
+        - tar-lazio-roma-ricorsi-pervenuti-per-classificazione
+        - tar-liguria-ricorsi-pervenuti-per-classificazione
+        - tar-lombardia-brescia-ricorsi-pervenuti-per-classificazione
+        - tar-lombardia-milano-ricorsi-pervenuti-per-classificazione
+        - tar-marche-ricorsi-pervenuti-per-classificazione
+        - tar-molise-ricorsi-pervenuti-per-classificazione
+        - tar-piemonte-ricorsi-pervenuti-per-classificazione
+        - tar-puglia-bari-ricorsi-pervenuti-per-classificazione
+        - tar-puglia-lecce-ricorsi-pervenuti-per-classificazione
+        - tar-sardegna-ricorsi-pervenuti-per-classificazione
+        - tar-sicilia-catania-ricorsi-pervenuti-per-classificazione
+        - tar-sicilia-palermo-ricorsi-pervenuti-per-classificazione
+        - tar-toscana-ricorsi-pervenuti-per-classificazione
+        - tar-umbria-ricorsi-pervenuti-per-classificazione
+        - tar-valle-d-aosta-ricorsi-pervenuti-per-classificazione
+        - tar-veneto-ricorsi-pervenuti-per-classificazione
+        - trga-bolzano-ricorsi-pervenuti-per-classificazione
+        - trga-trento-ricorsi-pervenuti-per-classificazione
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

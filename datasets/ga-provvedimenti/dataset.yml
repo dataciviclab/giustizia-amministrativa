@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type provvedimenti"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-provvedimenti-pubblicati
+        - cga-sicilia-provvedimenti-pubblicati
+        - tar-abruzzo-l-aquila-provvedimenti-pubblicati
+        - tar-abruzzo-pescara-provvedimenti-pubblicati
+        - tar-basilicata-provvedimenti-pubblicati
+        - tar-calabria-catanzaro-provvedimenti-pubblicati
+        - tar-calabria-reggio-calabria-provvedimenti-pubblicati
+        - tar-campania-napoli-provvedimenti-pubblicati
+        - tar-campania-salerno-provvedimenti-pubblicati
+        - tar-emilia-romagna-bologna-provvedimenti-pubblicati
+        - tar-emilia-romagna-parma-provvedimenti-pubblicati
+        - tar-friuli-venezia-giulia-provvedimenti-pubblicati
+        - tar-lazio-latina-provvedimenti-pubblicati
+        - tar-lazio-roma-provvedimenti-pubblicati
+        - tar-liguria-provvedimenti-pubblicati
+        - tar-lombardia-brescia-provvedimenti-pubblicati
+        - tar-lombardia-milano-provvedimenti-pubblicati
+        - tar-marche-provvedimenti-pubblicati
+        - tar-molise-provvedimenti-pubblicati
+        - tar-piemonte-provvedimenti-pubblicati
+        - tar-puglia-bari-provvedimenti-pubblicati
+        - tar-puglia-lecce-provvedimenti-pubblicati
+        - tar-sardegna-provvedimenti-pubblicati
+        - tar-sicilia-catania-provvedimenti-pubblicati
+        - tar-sicilia-palermo-provvedimenti-pubblicati
+        - tar-toscana-provvedimenti-pubblicati
+        - tar-umbria-provvedimenti-pubblicati
+        - tar-valle-d-aosta-provvedimenti-pubblicati
+        - tar-veneto-provvedimenti-pubblicati
+        - trga-bolzano-provvedimenti-pubblicati
+        - trga-trento-provvedimenti-pubblicati
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

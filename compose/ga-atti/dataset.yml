@@ -16,20 +16,19 @@ dataset:
 # Serve a: (a) un solo punto per durate ed esiti invece di 8 mart duplicati,
 # (b) durata del ricorso amministrativo (nel repo del civile esiste
 # durata_civile, qui mancava).
-# Eseguire prima: toolkit run per datasets/ga-sentenze, ga-ordinanze,
-# ga-decreti, ga-pareri.
+# I dataset di input sono dichiarati in `support:` e vengono costruiti
+# automaticamente se mancano (ensure).
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: sentenze
-      type: local_file
-      args:
-        path: "../../out/data/clean/ga_sentenze/2026/ga_sentenze_2026_clean.parquet"
-        filename: sentenze.parquet
-      primary: true
+  enabled: false
 
 support:
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
+  - type: dataset
+    name: sentenze
+    config: ../../datasets/ga-sentenze/dataset.yml
+    years: [2026]
   - type: dataset
     name: ordinanze
     config: ../../datasets/ga-ordinanze/dataset.yml
@@ -45,9 +44,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno
     - codice_sede

@@ -12,19 +12,19 @@ dataset:
     mode: snapshot
 
 # Complementare a ga_cross (che resta al grano materia).
-# Eseguire prima: toolkit run per i dataset singoli in datasets/.
+# I dataset di input sono dichiarati in `support:` e vengono costruiti
+# automaticamente se mancano (ensure).
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: tipo_decisione
-      type: local_file
-      args:
-        path: "../../out/data/clean/ga_ricorsi_tipo_decisione/2026/ga_ricorsi_tipo_decisione_2026_clean.parquet"
-        filename: tipo_decisione.parquet
-      primary: true
+  enabled: false
 
 support:
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch), non solo dopo run-all.
+  - type: dataset
+    name: ricorsi_tipo_decisione
+    config: ../../datasets/ga-ricorsi-tipo-decisione/dataset.yml
+    years: [2026]
   - type: dataset
     name: definiti
     config: ../../datasets/ga-ricorsi-definiti/dataset.yml
@@ -36,9 +36,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno
     - codice_sede

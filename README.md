@@ -76,7 +76,7 @@ pip install -e ".[dev]"
 # Validare config
 make check
 
-# Eseguire tutti i pipeline (include script download)
+# Eseguire tutti i pipeline (include download delle fonti)
 make run
 
 # Eseguire compose (dopo i singoli)
@@ -115,7 +115,6 @@ giustizia-amministrativa/
 ├── out/                        # output pipeline (raw/clean/mart)
 ├── registry/                   # artifact catalog
 ├── tests/                      # contract test
-├── prefetch.py                 # script download CKAN
 └── Makefile
 ```
 

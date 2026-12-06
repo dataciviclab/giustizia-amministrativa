@@ -17,10 +17,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ricorsi-pendenti"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-pendenti-per-periodo
+        - cga-sicilia-ricorsi-pendenti-per-periodo
+        - tar-abruzzo-l-aquila-ricorsi-pendenti-per-periodo
+        - tar-abruzzo-pescara-ricorsi-pendenti-per-periodo
+        - tar-basilicata-ricorsi-pendenti-per-periodo
+        - tar-calabria-catanzaro-ricorsi-pendenti-per-periodo
+        - tar-calabria-reggio-calabria-ricorsi-pendenti-per-periodo
+        - tar-campania-napoli-ricorsi-pendenti-per-periodo
+        - tar-campania-salerno-ricorsi-pendenti-per-periodo
+        - tar-emilia-romagna-bologna-ricorsi-pendenti-per-periodo
+        - tar-emilia-romagna-parma-ricorsi-pendenti-per-periodo
+        - tar-friuli-venezia-giulia-ricorsi-pendenti-per-periodo
+        - tar-lazio-latina-ricorsi-pendenti-per-periodo
+        - tar-lazio-roma-ricorsi-pendenti-per-periodo
+        - tar-liguria-ricorsi-pendenti-per-periodo
+        - tar-lombardia-brescia-ricorsi-pendenti-per-periodo
+        - tar-lombardia-milano-ricorsi-pendenti-per-periodo
+        - tar-marche-ricorsi-pendenti-per-periodo
+        - tar-molise-ricorsi-pendenti-per-periodo
+        - tar-piemonte-ricorsi-pendenti-per-periodo
+        - tar-puglia-bari-ricorsi-pendenti-per-periodo
+        - tar-puglia-lecce-ricorsi-pendenti-per-periodo
+        - tar-sardegna-ricorsi-pendenti-per-periodo
+        - tar-sicilia-catania-ricorsi-pendenti-per-periodo
+        - tar-sicilia-palermo-ricorsi-pendenti-per-periodo
+        - tar-toscana-ricorsi-pendenti-per-periodo
+        - tar-umbria-ricorsi-pendenti-per-periodo
+        - tar-valle-d-aosta-ricorsi-pendenti-per-periodo
+        - tar-veneto-ricorsi-pendenti-per-periodo
+        - trga-bolzano-ricorsi-pendenti-per-periodo
+        - trga-trento-ricorsi-pendenti-per-periodo
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

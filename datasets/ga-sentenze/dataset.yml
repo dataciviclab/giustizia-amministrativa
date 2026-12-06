@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type sentenze"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-sentenze
+        - cga-sicilia-sentenze
+        - tar-abruzzo-l-aquila-sentenze
+        - tar-abruzzo-pescara-sentenze
+        - tar-basilicata-sentenze
+        - tar-calabria-catanzaro-sentenze
+        - tar-calabria-reggio-calabria-sentenze
+        - tar-campania-napoli-sentenze
+        - tar-campania-salerno-sentenze
+        - tar-emilia-romagna-bologna-sentenze
+        - tar-emilia-romagna-parma-sentenze
+        - tar-friuli-venezia-giulia-sentenze
+        - tar-lazio-latina-sentenze
+        - tar-lazio-roma-sentenze
+        - tar-liguria-sentenze
+        - tar-lombardia-brescia-sentenze
+        - tar-lombardia-milano-sentenze
+        - tar-marche-sentenze
+        - tar-molise-sentenze
+        - tar-piemonte-sentenze
+        - tar-puglia-bari-sentenze
+        - tar-puglia-lecce-sentenze
+        - tar-sardegna-sentenze
+        - tar-sicilia-catania-sentenze
+        - tar-sicilia-palermo-sentenze
+        - tar-toscana-sentenze
+        - tar-umbria-sentenze
+        - tar-valle-d-aosta-sentenze
+        - tar-veneto-sentenze
+        - trga-bolzano-sentenze
+        - trga-trento-sentenze
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

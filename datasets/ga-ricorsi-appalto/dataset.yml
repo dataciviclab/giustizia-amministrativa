@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ricorsi-appalto"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-pervenuti-in-materia-d-appalto
+        - cga-sicilia-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-abruzzo-l-aquila-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-abruzzo-pescara-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-basilicata-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-calabria-catanzaro-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-calabria-reggio-calabria-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-campania-napoli-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-campania-salerno-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-emilia-romagna-bologna-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-emilia-romagna-parma-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-friuli-venezia-giulia-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-lazio-latina-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-lazio-roma-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-liguria-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-lombardia-brescia-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-lombardia-milano-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-marche-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-molise-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-piemonte-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-puglia-bari-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-puglia-lecce-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-sardegna-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-sicilia-catania-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-sicilia-palermo-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-toscana-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-umbria-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-valle-d-aosta-ricorsi-pervenuti-in-materia-d-appalto
+        - tar-veneto-ricorsi-pervenuti-in-materia-d-appalto
+        - trga-bolzano-ricorsi-pervenuti-in-materia-d-appalto
+        - trga-trento-ricorsi-pervenuti-in-materia-d-appalto
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

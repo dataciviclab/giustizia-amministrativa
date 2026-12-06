@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ricorsi-definiti"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ricorsi-definiti-per-classificazione-ed-esito
+        - cga-sicilia-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-abruzzo-l-aquila-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-abruzzo-pescara-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-basilicata-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-calabria-catanzaro-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-calabria-reggio-calabria-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-campania-napoli-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-campania-salerno-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-emilia-romagna-bologna-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-emilia-romagna-parma-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-friuli-venezia-giulia-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-lazio-latina-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-lazio-roma-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-liguria-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-lombardia-brescia-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-lombardia-milano-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-marche-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-molise-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-piemonte-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-puglia-bari-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-puglia-lecce-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-sardegna-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-sicilia-catania-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-sicilia-palermo-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-toscana-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-umbria-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-valle-d-aosta-ricorsi-definiti-per-classificazione-ed-esito
+        - tar-veneto-ricorsi-definiti-per-classificazione-ed-esito
+        - trga-bolzano-ricorsi-definiti-per-classificazione-ed-esito
+        - trga-trento-ricorsi-definiti-per-classificazione-ed-esito
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

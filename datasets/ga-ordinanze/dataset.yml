@@ -16,10 +16,42 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type ordinanze"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-ordinanze
+        - cga-sicilia-ordinanze
+        - tar-abruzzo-l-aquila-ordinanze
+        - tar-abruzzo-pescara-ordinanze
+        - tar-basilicata-ordinanze
+        - tar-calabria-catanzaro-ordinanze
+        - tar-calabria-reggio-calabria-ordinanze
+        - tar-campania-napoli-ordinanze
+        - tar-campania-salerno-ordinanze
+        - tar-emilia-romagna-bologna-ordinanze
+        - tar-emilia-romagna-parma-ordinanze
+        - tar-friuli-venezia-giulia-ordinanze
+        - tar-lazio-latina-ordinanze
+        - tar-lazio-roma-ordinanze
+        - tar-liguria-ordinanze
+        - tar-lombardia-brescia-ordinanze
+        - tar-lombardia-milano-ordinanze
+        - tar-marche-ordinanze
+        - tar-molise-ordinanze
+        - tar-piemonte-ordinanze
+        - tar-puglia-bari-ordinanze
+        - tar-puglia-lecce-ordinanze
+        - tar-sardegna-ordinanze
+        - tar-sicilia-catania-ordinanze
+        - tar-sicilia-palermo-ordinanze
+        - tar-toscana-ordinanze
+        - tar-umbria-ordinanze
+        - tar-valle-d-aosta-ordinanze
+        - tar-veneto-ordinanze
+        - trga-bolzano-ordinanze
+        - trga-trento-ordinanze
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

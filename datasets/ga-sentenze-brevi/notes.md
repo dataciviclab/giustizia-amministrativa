@@ -31,4 +31,4 @@ Altri valori potrebbero comparire in futuro: non hardcodare filtri stretti.
 - La risorsa multi-anno `2017-2024` è bulk: non deduplicare per file anno
 - `NUMERO_SENTENZE` è un conteggio già aggregato — mai contare le righe raw
 - Config runna `years: [2026]` ma il clean contiene la serie completa
-  (pattern prefetch del repo)
+  (source CKAN con `dataset_ids`)

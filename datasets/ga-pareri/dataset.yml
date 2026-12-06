@@ -16,10 +16,13 @@ raw:
   output_policy: overwrite
   sources:
   - name: openga
-    type: script
+    type: ckan
     args:
-      command: "python ../../prefetch.py raw_input.csv --type pareri"
-      output: raw_input.csv
+      portal_url: "https://openga.giustizia-amministrativa.it"
+      dataset_ids:
+        - cds-pareri
+        - cga-sicilia-pareri
+      prefer_datastore: false
       filename: raw_input.csv
     primary: true
 

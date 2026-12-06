@@ -31,4 +31,4 @@ Il clean fonde tutto in un unico `raw_input.csv`; l'anno analitico è
   (es. `LICENZIATO`, `RESPINGE ISTANZA DI SOSPENSIVA`)
 - `TIPO_PROVVEDIMENTO` distingue parere definitivo vs sospensivo — mart dedicato
 - La serie è storica 2017-2026 anche se il config runna `years: [2026]`
-  (stesso pattern di ga-sentenze: il prefetch concatena tutte le risorse)
+  (stesso pattern di ga-sentenze: il source CKAN concatena tutte le risorse)

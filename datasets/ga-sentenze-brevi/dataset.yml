@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso, sentenze-brevi]
   category: giustizia
+  description: "Sentenze e sentenze brevi per classificazione della materia: conteggi per anno, mese, sede, materia e tipo_sentenza, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -76,6 +77,7 @@ clean:
     not_null:
     - anno
     - numero_sentenze
+    primary_key: [anno, mese, codice_sede, classificazione_ricorso, tipo_sentenza]
 
 mart:
   tables:

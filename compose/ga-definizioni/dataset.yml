@@ -51,6 +51,7 @@ clean:
       - anno
       - codice_sede
     min_rows: 50
+    primary_key: [anno, codice_sede, nome_sede]
 
 mart:
   tables:
@@ -82,6 +83,20 @@ mart:
         primary_key: [anno, codice_sede]
         min_rows: 5
       mart_outlier_sedi:
+        required_columns:
+          - anno
+          - codice_sede
+          - nome_sede
+          - totale_definiti
+          - sentenza_pct
+          - decreto_pct
+          - nat_sentenza_pct
+          - nat_decreto_pct
+          - delta_sentenza_pct
+          - delta_decreto_pct
+          - quota_brevi_pct
+          - tasso_accoglimento
+        primary_key: [anno, codice_sede]
         min_rows: 1
 
 duckdb:

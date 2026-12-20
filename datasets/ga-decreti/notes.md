@@ -26,3 +26,8 @@ toolkit run full --config candidates/ga-decreti/dataset.yml --years 2024
 ## Copertura mensile
 
 OpenGA aggiorna i dataset ogni mese. Per l'aggiornamento schedulato, rieseguire il run full su tutti gli anni.
+
+## Chiave clean
+
+- Chiave naturale: `[anno, codice_sede, numero_provvedimento, numero_ricorso, data_pubblicazione]`, verificata unica su 273.418 righe (0 duplicati). Lo stesso numero provvedimento può coprire più ricorsi (riunioni) e in pochi casi di fonte compare con date/tipi diversi: `numero_ricorso` e `data_pubblicazione` distinguono le righe.
+- `not_null` su `numero_ricorso` e `data_pubblicazione`.

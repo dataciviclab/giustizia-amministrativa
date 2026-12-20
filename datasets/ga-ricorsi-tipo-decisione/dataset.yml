@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso, definizioni]
   category: giustizia
+  description: "Ricorsi definiti per meccanismo decisionale (sentenza o sentenza breve, decreto decisorio, altri provvedimenti) per anno, mese e sede, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -74,6 +75,7 @@ clean:
     not_null:
     - anno
     - totale_definiti
+    primary_key: [anno, mese, codice_sede]
 
 mart:
   tables:

@@ -30,3 +30,8 @@ Tabella **aggregata** mensile per sede. I mart fanno `SUM(...)` sui contatori.
   `nome_sede` se si vuole solo il contenzioso
 - I contatori sono già aggregati dalla fonte — mai contare righe raw
 - Config runna `years: [2026]` ma il clean contiene la serie completa
+
+## Chiave clean
+
+- Chiave naturale: `[anno, mese, codice_sede]`, verificata unica su 3.908 righe (0 duplicati).
+- `not_null` su `anno` e `totale_definiti`.

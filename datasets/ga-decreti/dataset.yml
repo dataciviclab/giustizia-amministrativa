@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso]
   category: giustizia
+  description: "Decreti delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -74,6 +75,7 @@ clean:
     not_null:
     - numero_ricorso
     - data_pubblicazione
+    primary_key: [anno, codice_sede, numero_provvedimento, numero_ricorso, data_pubblicazione]
 
 mart:
   tables:

@@ -48,3 +48,8 @@ Serie storica completa nel clean anche con `years: [2026]` (source CKAN multi-da
 
 - `codice_sede` → tutti i dataset GA
 - `classificazione_ricorso` → `ga_ricorsi_definiti`, `ga_cross`, `ga_sentenze_brevi`
+
+## Chiave clean
+
+- Chiave naturale: `[anno_mese, codice_sede, classificazione_ricorso]`, verificata unica su 205.881 righe (0 duplicati). `anno_mese` è il periodo YYYYMM di fonte; `anno` è derivato.
+- `not_null` su `anno` e `numero_ricorsi`.

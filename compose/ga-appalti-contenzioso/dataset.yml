@@ -61,6 +61,7 @@ clean:
       - codice_sede
       - numero_ricorso
     min_rows: 1000
+    primary_key: [anno, codice_sede, numero_ricorso]
 
 mart:
   tables:

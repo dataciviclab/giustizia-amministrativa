@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso]
   category: giustizia
+  description: "Ricorsi definiti per classificazione ed esito: conteggi per anno, mese, sede, materia ed esito del provvedimento, con flag esito_definitorio dalla codelist, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -70,6 +71,7 @@ clean:
   - esito_provvedimento
   - numero_ricorsi_definiti
   - esito_definitorio
+  - occorrenza
   sql: sql/clean.sql
   validate:
     min_rows: 100
@@ -77,6 +79,8 @@ clean:
     - anno
     - numero_ricorsi_definiti
     - esito_definitorio
+    - occorrenza
+    primary_key: [anno, mese, codice_sede, classificazione_ricorso, esito_provvedimento, occorrenza]
 
 mart:
   tables:

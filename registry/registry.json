@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "giustizia-amministrativa",
   "source_repo": "dataciviclab/giustizia-amministrativa",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-20",
   "gcs": {
     "clean": "year",
     "prefix": "giustizia-amministrativa/"
@@ -398,6 +398,7 @@
     {
       "slug": "ga_decreti",
       "name": "Ga Decreti",
+      "description": "Decreti delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -644,6 +645,7 @@
     {
       "slug": "ga_ordinanze",
       "name": "Ga Ordinanze",
+      "description": "Ordinanze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -761,6 +763,7 @@
     {
       "slug": "ga_pareri",
       "name": "Ga Pareri",
+      "description": "Pareri delle sezioni consultive di CdS e CGA Sicilia: un parere pubblicato per riga con ricorso, date, esito e tipo di provvedimento, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -879,6 +882,7 @@
     {
       "slug": "ga_provvedimenti",
       "name": "Ga Provvedimenti",
+      "description": "Provvedimenti pubblicati dalle sedi della Giustizia Amministrativa: conteggi mensili per sede e tipo di provvedimento, con provvedimenti e ricorsi definiti e non definiti, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -965,6 +969,7 @@
     {
       "slug": "ga_ricorsi_definiti",
       "name": "Ga Ricorsi Definiti",
+      "description": "Ricorsi definiti per classificazione ed esito: conteggi per anno, mese, sede, materia ed esito del provvedimento, con flag esito_definitorio dalla codelist, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1095,6 +1100,7 @@
     {
       "slug": "ga_ricorsi_pervenuti_class",
       "name": "Ga Ricorsi Pervenuti Class",
+      "description": "Ricorsi pervenuti per classificazione: conteggi per anno/mese, sede e materia (classificazione_ricorso), con nomi sede canonici, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1155,6 +1161,7 @@
     {
       "slug": "ga_ricorsi_tipo_decisione",
       "name": "Ga Ricorsi Tipo Decisione",
+      "description": "Ricorsi definiti per meccanismo decisionale (sentenza o sentenza breve, decreto decisorio, altri provvedimenti) per anno, mese e sede, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1227,6 +1234,7 @@
     {
       "slug": "ga_sentenze",
       "name": "Ga Sentenze",
+      "description": "Sentenze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1344,6 +1352,7 @@
     {
       "slug": "ga_sentenze_brevi",
       "name": "Ga Sentenze Brevi",
+      "description": "Sentenze e sentenze brevi per classificazione della materia: conteggi per anno, mese, sede, materia e tipo_sentenza, 2017-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1411,6 +1420,7 @@
     {
       "slug": "openga_ricorsi_appalto",
       "name": "Openga Ricorsi Appalto",
+      "description": "Ricorsi in materia di appalti pubblici presso le sedi della Giustizia Amministrativa, con CIG, gare, lotti, importi e stazione appaltante (OpenGA), 2023-2026.",
       "source_id": "openga",
       "tags": [
         "giustizia",
@@ -1625,14 +1635,21 @@
       "dataset": "ga_cross",
       "table": "mart_esiti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "classificazione_ricorso"
+      ]
     },
     {
       "slug": "ga_cross__mart_panoramica",
       "dataset": "ga_cross",
       "table": "mart_panoramica",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "ga_cross__mart_panoramica_tipo_sede",
@@ -1650,14 +1667,22 @@
       "dataset": "ga_cross",
       "table": "mart_sede_flusso",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ]
     },
     {
       "slug": "ga_cross__mart_sede_stock",
       "dataset": "ga_cross",
       "table": "mart_sede_stock",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ]
     },
     {
       "slug": "ga_decreti__mart_esiti_per_sede",
@@ -1699,7 +1724,11 @@
       "dataset": "ga_definizioni",
       "table": "mart_outlier_sedi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ]
     },
     {
       "slug": "ga_definizioni__mart_sintesi_sede",

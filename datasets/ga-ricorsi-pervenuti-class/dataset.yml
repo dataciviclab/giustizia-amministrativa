@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso]
   category: giustizia
+  description: "Ricorsi pervenuti per classificazione: conteggi per anno/mese, sede e materia (classificazione_ricorso), con nomi sede canonici, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -75,6 +76,7 @@ clean:
     not_null:
     - anno
     - numero_ricorsi
+    primary_key: [anno_mese, codice_sede, classificazione_ricorso]
 
 mart:
   tables:

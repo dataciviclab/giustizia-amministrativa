@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso]
   category: giustizia
+  description: "Provvedimenti pubblicati dalle sedi della Giustizia Amministrativa: conteggi mensili per sede e tipo di provvedimento, con provvedimenti e ricorsi definiti e non definiti, 2017-2026."
   years:
   - 2026
   time_coverage:
@@ -74,6 +75,7 @@ clean:
     not_null:
     - anno
     - totale_provvedimenti
+    primary_key: [anno, mese, codice_sede, tipo_provvedimento]
 
 mart:
   tables:

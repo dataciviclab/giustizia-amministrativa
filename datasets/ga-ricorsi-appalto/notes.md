@@ -23,4 +23,10 @@
 - La serie storica 2023 è in formato DataStore dump (con `_id`), anni successivi in upload standard — i dati sono omogenei ma la struttura raw differisce
 - `DATA_SCADENZA_OFFERTA` e `DATA_PUBBLICAZIONE` talvolta vuote
 - L'`ANNO_DEPOSITO_RICORSO` nei file recenti può includere ricorsi depositati in anni precedenti
-- PK non dichiarabile: stessi `(sede, numero_ricorso)` possono avere CIG diversi (un ricorso può riguardare più gare/lotti)
+- Grano: ricorso × CIG; lo stesso `(sede, numero_ricorso)` può avere CIG diversi (un ricorso può riguardare più gare/lotti)
+
+## Chiave clean
+
+- Grano naturale: ricorso × CIG → `[anno, codice_sede, numero_ricorso, codice_cig, occorrenza]`. Le 87 coppie duplicate su `[anno, codice_sede, numero_ricorso, codice_cig]` (attributi di gara/SA varianti o righe ripetute) sono distinte da `occorrenza`.
+- `occorrenza` = `ROW_NUMBER()` sulle quattro dimensioni del ricorso × CIG, ordinata sugli altri attributi: identificativo tecnico di riga, non un ranking; tutte le 35.116 righe sono preservate.
+- `codice_cig` è nullable (2 righe): la chiave resta unica con `occorrenza`; `not_null` su `anno` e `occorrenza`.

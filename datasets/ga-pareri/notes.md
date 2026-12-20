@@ -32,3 +32,8 @@ Il clean fonde tutto in un unico `raw_input.csv`; l'anno analitico è
 - `TIPO_PROVVEDIMENTO` distingue parere definitivo vs sospensivo — mart dedicato
 - La serie è storica 2017-2026 anche se il config runna `years: [2026]`
   (stesso pattern di ga-sentenze: il source CKAN concatena tutte le risorse)
+
+## Chiave clean
+
+- Chiave naturale: `[anno, codice_sede, numero_provvedimento, numero_ricorso, data_pubblicazione]`, verificata unica su 23.210 righe (0 duplicati). Lo stesso numero parere può coprire più ricorsi: `numero_ricorso` distingue le righe.
+- `not_null` su `numero_provvedimento` e `data_pubblicazione`.

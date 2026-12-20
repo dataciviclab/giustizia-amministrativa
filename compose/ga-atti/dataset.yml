@@ -59,6 +59,7 @@ clean:
       - codice_sede
       - tipo_atto
     min_rows: 100000
+    primary_key: [tipo_atto, anno, codice_sede, numero_provvedimento, numero_ricorso, data_pubblicazione]
 
 mart:
   tables:

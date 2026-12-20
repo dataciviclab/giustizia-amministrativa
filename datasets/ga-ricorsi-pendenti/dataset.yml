@@ -76,6 +76,7 @@ clean:
     - anno
     - mese
     - numero_ricorsi_pendenti
+    primary_key: [anno, mese, codice_sede]
 
 mart:
   tables:

@@ -69,6 +69,7 @@ clean:
       - anno
       - codice_sede
     min_rows: 100
+    primary_key: [anno, codice_sede, classificazione_ricorso]
 
 mart:
   tables:
@@ -91,12 +92,71 @@ mart:
   validate:
     table_rules:
       mart_panoramica:
+        required_columns:
+          - anno
+          - totale_pervenuti
+          - totale_definiti
+          - totale_esiti_interlocutori
+          - totale_sentenze
+          - totale_sentenze_brevi
+          - totale_sentenze_piene
+          - quota_brevi_pct
+          - totale_accoglimenti
+          - totale_rigetti
+          - tasso_definizione
+          - tasso_accoglimento
+          - n_sedi
+          - n_classificazioni
+        primary_key: [anno]
         min_rows: 1
       mart_sede_flusso:
+        required_columns:
+          - anno
+          - codice_sede
+          - nome_sede
+          - pervenuti
+          - definiti
+          - sentenze
+          - sentenze_brevi
+          - sentenze_piene
+          - quota_brevi_pct
+          - accoglimenti
+          - rigetti
+          - tasso_definizione
+          - tasso_accoglimento
+        primary_key: [anno, codice_sede]
         min_rows: 50
       mart_esiti:
+        required_columns:
+          - anno
+          - classificazione_ricorso
+          - pervenuti
+          - definiti
+          - sentenze
+          - sentenze_brevi
+          - sentenze_piene
+          - quota_brevi_pct
+          - accoglimenti
+          - rigetti
+          - tasso_definizione
+          - tasso_accoglimento
+        primary_key: [anno, classificazione_ricorso]
         min_rows: 10
       mart_sede_stock:
+        required_columns:
+          - anno
+          - codice_sede
+          - nome_sede
+          - pervenuti
+          - definiti
+          - sentenze
+          - tasso_definizione
+          - pendenti_n_mesi
+          - pendenti_media
+          - pendenti_min
+          - pendenti_max
+          - definisci_su_pendente
+        primary_key: [anno, codice_sede]
         min_rows: 10
       mart_panoramica_tipo_sede:
         required_columns:

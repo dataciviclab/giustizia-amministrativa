@@ -26,3 +26,8 @@ OpenGA aggiorna i dataset ogni mese. Per l'aggiornamento schedulato, rieseguire 
 ## Performance
 
 31 file CSV × 4 anni ≈ 5-7 minuti totali (dipende dalla rete). Il clean merge via glob è istantaneo una volta che i raw sono disponibili.
+
+## Chiave clean
+
+- Chiave naturale: `[anno, codice_sede, numero_provvedimento, numero_ricorso, data_pubblicazione]`, verificata unica su 501.531 righe (0 duplicati). Lo stesso numero provvedimento può coprire più ricorsi: `numero_ricorso` distingue le righe.
+- `not_null` su `numero_ricorso` e `data_pubblicazione`.

@@ -32,3 +32,8 @@ Altri valori potrebbero comparire in futuro: non hardcodare filtri stretti.
 - `NUMERO_SENTENZE` è un conteggio già aggregato — mai contare le righe raw
 - Config runna `years: [2026]` ma il clean contiene la serie completa
   (source CKAN con `dataset_ids`)
+
+## Chiave clean
+
+- Chiave naturale: `[anno, mese, codice_sede, classificazione_ricorso, tipo_sentenza]`, verificata unica su 191.955 righe (0 duplicati).
+- `not_null` su `anno` e `numero_sentenze`.

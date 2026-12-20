@@ -1,3 +1,4 @@
+WITH base AS (
 SELECT
     cast_bigint("ANNO_DEPOSITO_RICORSO") AS anno,
     cast_bigint("CODICE_SEDE") AS codice_sede,
@@ -30,3 +31,18 @@ SELECT
 FROM raw_input
 -- Scarta righe vuote introdotte da null_padding (righe malformate/footer nei CSV)
 WHERE anno IS NOT NULL
+)
+-- Il grano ricorso × CIG può avere più righe di fonte per lo stesso CIG
+-- (attributi di gara/SA varianti o righe ripetute): `occorrenza` è un
+-- identificativo tecnico di riga, non un ranking, e preserva tutte le righe.
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, codice_sede, numero_ricorso, codice_cig
+        ORDER BY codice_sezione, nome_sezione, data_deposito_ricorso, classificazione_ricorso,
+                 codice_accordo_quadro, numero_gara, oggetto_gara, importo_complessivo_gara,
+                 numero_lotti_componenti, oggetto_lotto, importo_lotto, stato_gara, settore,
+                 luogo_istat, provincia, data_pubblicazione, data_scadenza_offerta,
+                 cf_amministrazione_appaltante, denominazione_amministrazione_appaltante,
+                 nome_sede
+    ) AS occorrenza
+FROM base

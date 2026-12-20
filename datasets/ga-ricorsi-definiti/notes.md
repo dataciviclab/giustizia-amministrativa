@@ -47,3 +47,9 @@ toolkit run mart  --config datasets/ga-ricorsi-definiti/dataset.yml
 # poi i compose che lo usano come support
 make compose
 ```
+
+## Chiave clean
+
+- Grano: anno × mese × sede × classificazione × esito → `[anno, mese, codice_sede, classificazione_ricorso, esito_provvedimento, occorrenza]`.
+- La fonte emette 22 gruppi con la stessa dimensione ma conteggi diversi (8 dei quali righe identiche): `occorrenza` = `ROW_NUMBER()` sulla dimensione, ordinata su `numero_ricorsi_definiti`/`esito_definitorio`/`nome_sede`, è un identificativo tecnico di riga, non un ranking. Tutte le 423.463 righe sono preservate.
+- `not_null` su `anno`, `numero_ricorsi_definiti`, `esito_definitorio`, `occorrenza`.

@@ -28,17 +28,28 @@ esiti AS (
         normalize_string("esito_provvedimento") AS esito_provvedimento,
         cast_bigint("definitorio") = 1 AS definitorio
     FROM read_csv_auto('{base_dir_posix}/data/esiti_codelist.csv')
+),
+joined AS (
+    SELECT
+        b.anno,
+        b.mese,
+        b.codice_sede,
+        b.nome_sede,
+        b.classificazione_ricorso,
+        b.esito_provvedimento,
+        b.numero_ricorsi_definiti,
+        COALESCE(e.definitorio, FALSE) AS esito_definitorio
+    FROM base b
+    LEFT JOIN esiti e
+        ON replace(b.esito_provvedimento, chr(39) || chr(39), chr(39)) = e.esito_provvedimento
+    WHERE b.anno IS NOT NULL
 )
-SELECT
-    b.anno,
-    b.mese,
-    b.codice_sede,
-    b.nome_sede,
-    b.classificazione_ricorso,
-    b.esito_provvedimento,
-    b.numero_ricorsi_definiti,
-    COALESCE(e.definitorio, FALSE) AS esito_definitorio
-FROM base b
-LEFT JOIN esiti e
-    ON replace(b.esito_provvedimento, chr(39) || chr(39), chr(39)) = e.esito_provvedimento
-WHERE b.anno IS NOT NULL
+-- La fonte può emettere più righe per la stessa dimensione (es. conteggi
+-- distinti o righe duplicate): `occorrenza` è un identificativo tecnico di
+-- riga, non un ranking, e preserva tutte le righe.
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, mese, codice_sede, classificazione_ricorso, esito_provvedimento
+        ORDER BY numero_ricorsi_definiti, esito_definitorio, nome_sede
+    ) AS occorrenza
+FROM joined

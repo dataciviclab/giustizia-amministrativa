@@ -6,6 +6,7 @@ dataset:
   source_id: openga
   tags: [giustizia, giustizia-amministrativa, contenzioso]
   category: giustizia
+  description: "Ricorsi in materia di appalti pubblici presso le sedi della Giustizia Amministrativa, con CIG, gare, lotti, importi e stazione appaltante (OpenGA), 2023-2026."
   years:
   - 2026
   time_coverage:
@@ -69,15 +70,17 @@ clean:
   - classificazione_ricorso
   - provincia
   - codice_cig
+  - occorrenza
   sql: sql/clean.sql
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
     min_rows: 5
     max_null_pct:
       anno: 0.1
       numero_ricorso: 0.2
       data_deposito_ricorso: 0.2
       codice_cig: 0.3
+    primary_key: [anno, codice_sede, numero_ricorso, codice_cig, occorrenza]
 
 mart:
   tables:

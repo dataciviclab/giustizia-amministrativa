@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "giustizia-amministrativa",
   "source_repo": "dataciviclab/giustizia-amministrativa",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "gcs": {
     "clean": "year",
     "prefix": "giustizia-amministrativa/"
@@ -26,7 +26,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 29283
+        "2026": 29344
       },
       "columns": [
         {
@@ -144,7 +144,7 @@
         "ga_appalti_contenzioso__mart_esiti_provincia"
       ],
       "last_run": {
-        "at": "2026-12-06T15:48:06.042467+00:00",
+        "at": "2026-12-21T09:36:40.759589+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -167,7 +167,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 1110758
+        "2026": 1113420
       },
       "columns": [
         {
@@ -275,7 +275,7 @@
         "ga_atti__mart_esiti_per_tipo_atto"
       ],
       "last_run": {
-        "at": "2026-12-06T15:48:06.727175+00:00",
+        "at": "2026-12-21T09:36:58.000176+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -297,7 +297,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 94793
+        "2026": 94919
       },
       "columns": [
         {
@@ -390,7 +390,7 @@
         "ga_cross__mart_panoramica_tipo_sede"
       ],
       "last_run": {
-        "at": "2026-12-06T15:48:08.813271+00:00",
+        "at": "2026-12-21T09:48:37.562468+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -411,7 +411,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 275076
+        "2026": 275403
       },
       "columns": [
         {
@@ -508,7 +508,7 @@
         "ga_decreti__mart_esiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:29:17.784149+00:00",
+        "at": "2026-12-21T09:50:41.385750+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -637,7 +637,7 @@
         "ga_definizioni__mart_outlier_sedi"
       ],
       "last_run": {
-        "at": "2026-12-06T15:48:09.613547+00:00",
+        "at": "2026-12-21T09:50:39.864278+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -658,7 +658,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 304829
+        "2026": 305456
       },
       "columns": [
         {
@@ -755,7 +755,7 @@
         "ga_ordinanze__mart_esiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:31:25.171868+00:00",
+        "at": "2026-12-21T09:53:49.645827+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -874,7 +874,7 @@
         "ga_pareri__mart_esiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:33:38.117744+00:00",
+        "at": "2026-12-21T09:57:01.456499+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -895,7 +895,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 29953
+        "2026": 30061
       },
       "columns": [
         {
@@ -961,7 +961,7 @@
         "ga_provvedimenti__mart_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T15:33:48.153095+00:00",
+        "at": "2026-12-21T09:57:16.713448+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -982,7 +982,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 428029
+        "2026": 429149
       },
       "columns": [
         {
@@ -1026,6 +1026,11 @@
           "name": "esito_definitorio",
           "type": "BOOLEAN",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1033,7 +1038,7 @@
         "ga_ricorsi_definiti__mart_definiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:36:55.792707+00:00",
+        "at": "2026-12-21T10:02:03.402920+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1056,7 +1061,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2211
+        "2026": 2225
       },
       "columns": [
         {
@@ -1092,7 +1097,7 @@
         "ga_ricorsi_pendenti__mart_pendenti_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-06T15:38:55.942046+00:00",
+        "at": "2026-12-21T10:05:07.286216+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1113,7 +1118,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 208184
+        "2026": 208878
       },
       "columns": [
         {
@@ -1153,7 +1158,7 @@
         "ga_ricorsi_pervenuti_class__mart_pervenuti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:40:18.439813+00:00",
+        "at": "2026-12-21T10:07:04.576966+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1175,7 +1180,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 3908
+        "2026": 3922
       },
       "columns": [
         {
@@ -1226,7 +1231,7 @@
         "ga_ricorsi_tipo_decisione__mart_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T15:42:02.482949+00:00",
+        "at": "2026-12-21T10:09:49.679637+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1247,7 +1252,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 507643
+        "2026": 509351
       },
       "columns": [
         {
@@ -1344,7 +1349,7 @@
         "ga_sentenze__mart_esiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:45:42.018701+00:00",
+        "at": "2026-12-21T10:11:48.385691+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1366,7 +1371,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 194152
+        "2026": 194753
       },
       "columns": [
         {
@@ -1412,7 +1417,7 @@
         "ga_sentenze_brevi__mart_brevi_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-06T15:43:18.721292+00:00",
+        "at": "2026-12-21T10:16:07.826839+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1433,7 +1438,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 35408
+        "2026": 35473
       },
       "columns": [
         {
@@ -1560,6 +1565,11 @@
           "name": "denominazione_amministrazione_appaltante",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1567,7 +1577,7 @@
         "openga_ricorsi_appalto__mart_ricorsi_territorio_settore"
       ],
       "last_run": {
-        "at": "2026-12-06T15:35:12.160617+00:00",
+        "at": "2026-12-21T09:59:28.430874+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }

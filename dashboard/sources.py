@@ -1,20 +1,18 @@
 """Fonti dati per la dashboard Giustizia Amministrativa.
 
-Multi-dataset: registry del repo + compose ga_cross e ga_definizioni.
+MART-first: tutte le pagine normali leggono dai MART pubblicati; la pagina SQL
+resta l'unico accesso clean.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
-from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
-from lab_connectors.formatters import fmt_num, fmt_pct
 
 ROOT = Path(__file__).parent.parent
 PREFIX = "giustizia-amministrativa/"
@@ -22,62 +20,143 @@ YEARS = list(range(2017, 2027))
 YEAR_DEFAULT = 2026
 
 
-def _q(slug: str, sql: str, year: int = YEAR_DEFAULT):
-    return _query_clean(slug, sql, [year], prefix=PREFIX, local_root=None)
-
-
-def _q_multi(slug: str, sql: str, years: list[int]):
-    return _query_clean(slug, sql, years, prefix=PREFIX, local_root=None)
-
-
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_mart(slug: str, table: str, year: int = YEAR_DEFAULT):
-    return _load_mart_table(slug, table, year, prefix=PREFIX, local_root=None)
+    """Legge un MART GA.
+
+    I dataset GA sono snapshot: l'unica partizione pubblicata è 2026 e gli anni
+    analitici vivono nella colonna ``anno``. Le pagine filtrano poi per l'anno
+    scelto; il parametro ``year`` resta per compatibilità con i chiamanti.
+    """
+    return _load_mart_table(
+        slug, table, YEAR_DEFAULT, prefix=PREFIX, local_root=None
+    )
+
+
+# -- Esiti / Scheda sede -----------------------------------------------------
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_pervenuti(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_ricorsi_pervenuti_class", sql, year)
+def load_esiti_definiti(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("ga_ricorsi_definiti", "mart_definiti_per_sede", year)
+    if df.empty:
+        return pd.DataFrame(columns=["esito_provvedimento", "totale"])
+    out = (
+        df[df["anno"] == year]
+        .groupby("esito_provvedimento", as_index=False)["totale"]
+        .sum()
+    )
+    return out.sort_values(
+        ["totale", "esito_provvedimento"], ascending=[False, True]
+    ).reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_definiti(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_ricorsi_definiti", sql, year)
+def load_esiti_materie_sede(
+    sede: str, year: int = YEAR_DEFAULT
+) -> pd.DataFrame:
+    df = load_mart("ga_cross", "mart_esiti_sede", year)
+    if df.empty:
+        return pd.DataFrame(
+            columns=["classificazione_ricorso", "accoglimenti", "rigetti", "pervenuti"]
+        )
+    d = df[(df["anno"] == year) & (df["nome_sede"] == sede)]
+    out = d.groupby("classificazione_ricorso", as_index=False).agg(
+        accoglimenti=("accoglimenti", "sum"),
+        rigetti=("rigetti", "sum"),
+        pervenuti=("pervenuti", "sum"),
+    )
+    out = out[out["pervenuti"] >= 10]
+    return out.sort_values(
+        ["pervenuti", "classificazione_ricorso"], ascending=[False, True]
+    ).reset_index(drop=True)
+
+
+# -- Appalti -----------------------------------------------------------------
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_provvedimenti(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_provvedimenti", sql, year)
+def load_appalti_kpi(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("openga_ricorsi_appalto", "mart_ricorsi_sintesi", year)
+    if df.empty:
+        return pd.DataFrame(columns=["n_ricorsi", "n_gare", "importo_totale"])
+    return df[df["anno"] == year][
+        ["n_ricorsi", "n_gare", "importo_totale"]
+    ].reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_appalti(sql: str, year: int = YEAR_DEFAULT):
-    return _q("openga_ricorsi_appalto", sql, year)
+def load_appalti_per_sede(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("openga_ricorsi_appalto", "mart_ricorsi_sede", year)
+    if df.empty:
+        return pd.DataFrame(columns=["nome_sede", "n_ricorsi"])
+    out = (
+        df[df["anno"] == year]
+        .sort_values(["n_ricorsi", "nome_sede"], ascending=[False, True])
+        .head(15)
+    )
+    return out[["nome_sede", "n_ricorsi"]].reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_sentenze(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_sentenze", sql, year)
+def load_appalti_per_classificazione(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart(
+        "openga_ricorsi_appalto", "mart_ricorsi_classificazione", year
+    )
+    if df.empty:
+        return pd.DataFrame(columns=["classificazione_ricorso", "n_ricorsi"])
+    out = (
+        df[df["anno"] == year]
+        .sort_values(
+            ["n_ricorsi", "classificazione_ricorso"], ascending=[False, True]
+        )
+        .head(15)
+    )
+    return out[["classificazione_ricorso", "n_ricorsi"]].reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_cross(sql: str, years: tuple[int, ...] = tuple(YEARS)):
-    return _q_multi("ga_cross", sql, list(years))
+def load_appalti_top_gare(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("openga_ricorsi_appalto", "mart_top_gare_cig", year)
+    if df.empty:
+        return pd.DataFrame(
+            columns=[
+                "codice_cig",
+                "oggetto_gara",
+                "importo_complessivo_gara",
+                "nome_sede",
+                "denominazione_amministrazione_appaltante",
+                "provincia",
+                "settore",
+            ]
+        )
+    out = df[df["anno"] == year].sort_values("rank")
+    return out[
+        [
+            "codice_cig",
+            "oggetto_gara",
+            "importo_complessivo_gara",
+            "nome_sede",
+            "denominazione_amministrazione_appaltante",
+            "provincia",
+            "settore",
+        ]
+    ].reset_index(drop=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_pareri(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_pareri", sql, year)
+def load_appalti_per_settore(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("openga_ricorsi_appalto", "mart_ricorsi_settore", year)
+    if df.empty:
+        return pd.DataFrame(columns=["settore", "n_ricorsi"])
+    out = (
+        df[df["anno"] == year]
+        .sort_values(["n_ricorsi", "settore"], ascending=[False, True])
+    )
+    return out[["settore", "n_ricorsi"]].reset_index(drop=True)
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_sentenze_brevi(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_sentenze_brevi", sql, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_tipo_decisione(sql: str, year: int = YEAR_DEFAULT):
-    return _q("ga_ricorsi_tipo_decisione", sql, year)
+# -- Mezzi di definizione ----------------------------------------------------
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -96,22 +175,65 @@ def load_definizioni_outlier(year: int = YEAR_DEFAULT):
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def load_sentenze_esiti(year: int = YEAR_DEFAULT):
-    sql = """
-    SELECT esito_provvedimento, COUNT(*) AS n
-    FROM clean_input
-    GROUP BY esito_provvedimento
-    ORDER BY n DESC
-    """
-    return _q("ga_sentenze", sql, year)
+def load_tipo_decisione_sede(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("ga_ricorsi_tipo_decisione", "mart_mezzi_sede", year)
+    if df.empty:
+        return pd.DataFrame(
+            columns=["nome_sede", "sentenza", "decreti", "altri", "totale"]
+        )
+    out = df[df["anno"] == year].groupby("nome_sede", as_index=False).agg(
+        sentenza=("definiti_sentenza_breve", "sum"),
+        decreti=("definiti_decreto_decisori", "sum"),
+        altri=("definiti_altri", "sum"),
+        totale=("totale_definiti", "sum"),
+    )
+    return (
+        out.sort_values(["totale", "nome_sede"], ascending=[False, True])
+        .head(15)
+        .reset_index(drop=True)
+    )
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def load_ordinanze_esiti(year: int = YEAR_DEFAULT):
-    sql = """
-    SELECT esito_provvedimento, COUNT(*) AS n
-    FROM clean_input
-    GROUP BY esito_provvedimento
-    ORDER BY n DESC
-    """
-    return _q("ga_ordinanze", sql, year)
+def load_sentenze_brevi_materia(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("ga_sentenze_brevi", "mart_brevi_per_tipo", year)
+    if df.empty:
+        return pd.DataFrame(
+            columns=["classificazione_ricorso", "brevi", "piene", "totale"]
+        )
+    d = df[df["anno"] == year].copy()
+    breve = d["tipo_sentenza"].str.contains("BREVE", case=False, na=False)
+    d["brevi"] = d["totale"].where(breve, 0.0)
+    d["piene"] = d["totale"].where(d["tipo_sentenza"].eq("SENTENZA"), 0.0)
+    out = d.groupby("classificazione_ricorso", as_index=False).agg(
+        brevi=("brevi", "sum"),
+        piene=("piene", "sum"),
+        totale=("totale", "sum"),
+    )
+    return (
+        out.sort_values(
+            ["totale", "classificazione_ricorso"], ascending=[False, True]
+        )
+        .head(15)
+        .reset_index(drop=True)
+    )
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_pareri_esiti(year: int = YEAR_DEFAULT) -> pd.DataFrame:
+    df = load_mart("ga_pareri", "mart_esiti_per_sede_tipo", year)
+    if df.empty:
+        return pd.DataFrame(
+            columns=["nome_sede", "tipo_provvedimento", "esito_provvedimento", "n"]
+        )
+    d = df[df["anno"] == year].rename(columns={"totale": "n"})
+    return (
+        d.sort_values(
+            ["n", "nome_sede", "tipo_provvedimento", "esito_provvedimento"],
+            ascending=[False, True, True, True],
+        )
+        .head(20)[
+            ["nome_sede", "tipo_provvedimento", "esito_provvedimento", "n"]
+        ]
+        .reset_index(drop=True)
+    )

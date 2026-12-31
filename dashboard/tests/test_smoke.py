@@ -21,11 +21,18 @@ MODULES = [
     DASH / "sources.py",
 ]
 
-# Helper che le pagine devono poter usare (contract wiring PR #8)
+# Helper che le pagine devono poter usare (contract wiring MART-first)
 REQUIRED_HELPERS = {
-    "query_pareri",
-    "query_sentenze_brevi",
-    "query_tipo_decisione",
+    "load_esiti_definiti",
+    "load_esiti_materie_sede",
+    "load_appalti_kpi",
+    "load_appalti_per_sede",
+    "load_appalti_per_classificazione",
+    "load_appalti_top_gare",
+    "load_appalti_per_settore",
+    "load_tipo_decisione_sede",
+    "load_sentenze_brevi_materia",
+    "load_pareri_esiti",
     "load_definizioni_mezzi_anno",
     "load_definizioni_sintesi_sede",
     "load_definizioni_outlier",
@@ -70,11 +77,28 @@ def test_navigation_includes_mezzi_page() -> None:
     assert "Mezzi di Definizione" in text
 
 
-def test_mezzi_page_uses_grezzo_helpers() -> None:
-    """Gli helper grezzi non devono restare codice morto: la pagina li chiama."""
+def test_mezzi_page_uses_mart_helpers() -> None:
+    """Gli helper MART non devono restare codice morto: la pagina li chiama."""
     text = (PAGES_DIR / "06_Mezzi_Definizione.py").read_text(encoding="utf-8")
-    for helper in ("query_pareri", "query_sentenze_brevi", "query_tipo_decisione"):
+    for helper in (
+        "load_pareri_esiti",
+        "load_sentenze_brevi_materia",
+        "load_tipo_decisione_sede",
+    ):
         assert helper in text, f"06_Mezzi_Definizione non usa {helper}"
+
+
+@pytest.mark.policy
+def test_dashboard_non_legge_clean() -> None:
+    """La dashboard legge solo MART: la pagina SQL resta l'unico accesso clean."""
+    forbidden = ("query_clean", "load_clean", "render_sql_query", "FROM clean_input")
+    files = [DASH / "sources.py", *sorted(PAGES_DIR.glob("*.py"))]
+    for path in files:
+        if path.name == "05_SQL.py":
+            continue
+        text = path.read_text(encoding="utf-8")
+        for marker in forbidden:
+            assert marker not in text, f"{path.name}: usa {marker}"
 
 
 @pytest.mark.contract

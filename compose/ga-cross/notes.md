@@ -25,6 +25,7 @@ Grano clean: `anno × codice_sede × classificazione_ricorso`.
 - `mart_panoramica`: grano `anno` (totali nazionali).
 - `mart_sede_flusso`: grano `anno × codice_sede`.
 - `mart_esiti`: grano `anno × classificazione_ricorso`.
+- `mart_esiti_sede`: grano `anno × codice_sede × classificazione_ricorso` (per la Scheda Sede).
 - `mart_sede_stock`: grano `anno × codice_sede`, flusso × pendente medio dichiarato.
 - `mart_panoramica_tipo_sede`: grano `anno × tipo_sede`.
 

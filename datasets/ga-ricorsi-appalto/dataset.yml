@@ -88,8 +88,24 @@ mart:
     sql: sql/mart_sede_classificazione.sql
   - name: mart_ricorsi_territorio_settore
     sql: sql/mart_territorio_settore.sql
+  - name: mart_ricorsi_sintesi
+    sql: sql/mart_ricorsi_sintesi.sql
+  - name: mart_ricorsi_sede
+    sql: sql/mart_ricorsi_sede.sql
+  - name: mart_ricorsi_classificazione
+    sql: sql/mart_ricorsi_classificazione.sql
+  - name: mart_ricorsi_settore
+    sql: sql/mart_ricorsi_settore.sql
+  - name: mart_top_gare_cig
+    sql: sql/mart_top_gare_cig.sql
   required_tables:
   - mart_ricorsi_sede_classificazione
+  - mart_ricorsi_territorio_settore
+  - mart_ricorsi_sintesi
+  - mart_ricorsi_sede
+  - mart_ricorsi_classificazione
+  - mart_ricorsi_settore
+  - mart_top_gare_cig
   validate:
     table_rules:
       mart_ricorsi_sede_classificazione:
@@ -119,6 +135,67 @@ mart:
           - provincia
           - totale_ricorsi
         min_rows: 0
+      mart_ricorsi_sintesi:
+        required_columns:
+          - anno
+          - n_ricorsi
+          - n_gare
+          - importo_totale
+        primary_key: [anno]
+        not_null:
+          - anno
+          - n_ricorsi
+        min_rows: 1
+      mart_ricorsi_sede:
+        required_columns:
+          - anno
+          - nome_sede
+          - n_ricorsi
+        primary_key: [anno, nome_sede]
+        not_null:
+          - anno
+          - nome_sede
+          - n_ricorsi
+        min_rows: 5
+      mart_ricorsi_classificazione:
+        required_columns:
+          - anno
+          - classificazione_ricorso
+          - n_ricorsi
+        primary_key: [anno, classificazione_ricorso]
+        not_null:
+          - anno
+          - classificazione_ricorso
+          - n_ricorsi
+        min_rows: 5
+      mart_ricorsi_settore:
+        required_columns:
+          - anno
+          - settore
+          - n_ricorsi
+        primary_key: [anno, settore]
+        not_null:
+          - anno
+          - settore
+          - n_ricorsi
+        min_rows: 2
+      mart_top_gare_cig:
+        required_columns:
+          - anno
+          - rank
+          - codice_cig
+          - oggetto_gara
+          - importo_complessivo_gara
+          - nome_sede
+          - denominazione_amministrazione_appaltante
+          - provincia
+          - settore
+        primary_key: [anno, rank]
+        not_null:
+          - anno
+          - rank
+          - codice_cig
+        min_rows: 1
 
 validation:
   fail_on_error: true

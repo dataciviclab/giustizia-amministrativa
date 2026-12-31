@@ -83,12 +83,15 @@ mart:
       sql: "sql/mart_sede_stock.sql"
     - name: mart_panoramica_tipo_sede
       sql: "sql/mart_panoramica_tipo_sede.sql"
+    - name: mart_esiti_sede
+      sql: "sql/mart_esiti_sede.sql"
   required_tables:
     - mart_panoramica
     - mart_sede_flusso
     - mart_esiti
     - mart_sede_stock
     - mart_panoramica_tipo_sede
+    - mart_esiti_sede
   validate:
     table_rules:
       mart_panoramica:
@@ -166,6 +169,22 @@ mart:
           - totale_definiti
         primary_key: [anno, tipo_sede]
         min_rows: 2
+      mart_esiti_sede:
+        required_columns:
+          - anno
+          - codice_sede
+          - nome_sede
+          - classificazione_ricorso
+          - pervenuti
+          - definiti
+          - accoglimenti
+          - rigetti
+        primary_key: [anno, codice_sede, classificazione_ricorso]
+        not_null:
+          - anno
+          - codice_sede
+          - classificazione_ricorso
+        min_rows: 1000
 
 duckdb:
   memory_limit: "2GB"

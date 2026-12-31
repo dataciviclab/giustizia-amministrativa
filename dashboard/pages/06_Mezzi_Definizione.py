@@ -12,9 +12,9 @@ from sources import (
     load_definizioni_mezzi_anno,
     load_definizioni_outlier,
     load_definizioni_sintesi_sede,
-    query_pareri,
-    query_sentenze_brevi,
-    query_tipo_decisione,
+    load_pareri_esiti,
+    load_sentenze_brevi_materia,
+    load_tipo_decisione_sede,
 )
 
 st.title("⚙️ Mezzi di definizione")
@@ -236,25 +236,13 @@ if not df_out.empty:
 st.markdown("---")
 st.subheader(f"Drill-down dataset grezzi — {year}")
 st.caption(
-    "Stesse fonti dei compose, in forma grezza: tipo decisione (aggregato sede×mese), "
-    "sentenze brevi (aggregato materia×tipo), pareri consultivi (record-level). "
+    "Stesse fonti dei compose, in forma aggregata: tipo decisione (sede), "
+    "sentenze brevi (materia×tipo), pareri consultivi (sede×tipo×esito). "
     "Per query libere usa la pagina Query SQL."
 )
 
 with st.expander("Tipo di decisione — top sedi per meccanismo", expanded=False):
-    df_td = query_tipo_decisione(f"""
-        SELECT
-            nome_sede,
-            SUM(definiti_sentenza_breve) AS sentenza,
-            SUM(definiti_decreto_decisori) AS decreti,
-            SUM(definiti_altri) AS altri,
-            SUM(totale_definiti) AS totale
-        FROM clean_input
-        WHERE anno = {year}
-        GROUP BY nome_sede
-        ORDER BY totale DESC
-        LIMIT 15
-    """, year)
+    df_td = load_tipo_decisione_sede(year)
     if df_td.empty:
         st.info("Nessun dato per questo anno.")
     else:
@@ -271,18 +259,7 @@ with st.expander("Tipo di decisione — top sedi per meccanismo", expanded=False
         )
 
 with st.expander("Sentenze brevi — materie con più volume", expanded=False):
-    df_sb = query_sentenze_brevi(f"""
-        SELECT
-            classificazione_ricorso,
-            SUM(CASE WHEN tipo_sentenza ILIKE '%BREVE%' THEN numero_sentenze ELSE 0 END) AS brevi,
-            SUM(CASE WHEN tipo_sentenza = 'SENTENZA' THEN numero_sentenze ELSE 0 END) AS piene,
-            SUM(numero_sentenze) AS totale
-        FROM clean_input
-        WHERE anno = {year} AND classificazione_ricorso IS NOT NULL
-        GROUP BY classificazione_ricorso
-        ORDER BY totale DESC
-        LIMIT 15
-    """, year)
+    df_sb = load_sentenze_brevi_materia(year)
     if df_sb.empty:
         st.info("Nessun dato per questo anno.")
     else:
@@ -300,18 +277,7 @@ with st.expander("Sentenze brevi — materie con più volume", expanded=False):
         )
 
 with st.expander("Pareri consultivi — esiti (CdS + CGA)", expanded=False):
-    df_pr = query_pareri(f"""
-        SELECT
-            nome_sede,
-            tipo_provvedimento,
-            esito_provvedimento,
-            COUNT(*) AS n
-        FROM clean_input
-        WHERE anno = {year}
-        GROUP BY 1, 2, 3
-        ORDER BY n DESC
-        LIMIT 20
-    """, year)
+    df_pr = load_pareri_esiti(year)
     if df_pr.empty:
         st.info("Nessun dato per questo anno.")
     else:

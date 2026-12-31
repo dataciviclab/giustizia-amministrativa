@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "giustizia-amministrativa",
   "source_repo": "dataciviclab/giustizia-amministrativa",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-31",
   "gcs": {
     "clean": "year",
     "prefix": "giustizia-amministrativa/"
@@ -297,7 +297,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 94919
+        "2026": 95091
       },
       "columns": [
         {
@@ -387,10 +387,11 @@
         "ga_cross__mart_sede_flusso",
         "ga_cross__mart_esiti",
         "ga_cross__mart_sede_stock",
-        "ga_cross__mart_panoramica_tipo_sede"
+        "ga_cross__mart_panoramica_tipo_sede",
+        "ga_cross__mart_esiti_sede"
       ],
       "last_run": {
-        "at": "2026-12-21T09:48:37.562468+00:00",
+        "at": "2026-12-31T12:16:05.530760+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -777,7 +778,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 23210
+        "2026": 23375
       },
       "columns": [
         {
@@ -871,10 +872,11 @@
       ],
       "mart_refs": [
         "ga_pareri__mart_esiti_per_sede",
-        "ga_pareri__mart_esiti_per_tipo"
+        "ga_pareri__mart_esiti_per_tipo",
+        "ga_pareri__mart_esiti_per_sede_tipo"
       ],
       "last_run": {
-        "at": "2026-12-21T09:57:01.456499+00:00",
+        "at": "2026-12-31T12:16:07.478685+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -982,7 +984,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 429149
+        "2026": 431397
       },
       "columns": [
         {
@@ -1038,7 +1040,7 @@
         "ga_ricorsi_definiti__mart_definiti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-21T10:02:03.402920+00:00",
+        "at": "2026-12-31T12:10:08.582921+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1061,7 +1063,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2225
+        "2026": 2244
       },
       "columns": [
         {
@@ -1097,7 +1099,7 @@
         "ga_ricorsi_pendenti__mart_pendenti_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-21T10:05:07.286216+00:00",
+        "at": "2026-12-31T12:14:30.661407+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1118,7 +1120,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 208878
+        "2026": 210132
       },
       "columns": [
         {
@@ -1158,7 +1160,7 @@
         "ga_ricorsi_pervenuti_class__mart_pervenuti_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-21T10:07:04.576966+00:00",
+        "at": "2026-12-31T12:07:47.649883+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1371,7 +1373,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 194753
+        "2026": 195805
       },
       "columns": [
         {
@@ -1417,7 +1419,7 @@
         "ga_sentenze_brevi__mart_brevi_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-21T10:16:07.826839+00:00",
+        "at": "2026-12-31T12:12:17.214415+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1438,7 +1440,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 35473
+        "2026": 35708
       },
       "columns": [
         {
@@ -1574,10 +1576,15 @@
       ],
       "mart_refs": [
         "openga_ricorsi_appalto__mart_ricorsi_sede_classificazione",
-        "openga_ricorsi_appalto__mart_ricorsi_territorio_settore"
+        "openga_ricorsi_appalto__mart_ricorsi_territorio_settore",
+        "openga_ricorsi_appalto__mart_ricorsi_sintesi",
+        "openga_ricorsi_appalto__mart_ricorsi_sede",
+        "openga_ricorsi_appalto__mart_ricorsi_classificazione",
+        "openga_ricorsi_appalto__mart_ricorsi_settore",
+        "openga_ricorsi_appalto__mart_top_gare_cig"
       ],
       "last_run": {
-        "at": "2026-12-21T09:59:28.430874+00:00",
+        "at": "2026-12-31T12:16:17.445379+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1648,6 +1655,18 @@
       "year": 2026,
       "primary_key": [
         "anno",
+        "classificazione_ricorso"
+      ]
+    },
+    {
+      "slug": "ga_cross__mart_esiti_sede",
+      "dataset": "ga_cross",
+      "table": "mart_esiti_sede",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_sede",
         "classificazione_ricorso"
       ]
     },
@@ -1786,6 +1805,20 @@
         "anno",
         "codice_sede",
         "nome_sede",
+        "esito_provvedimento"
+      ]
+    },
+    {
+      "slug": "ga_pareri__mart_esiti_per_sede_tipo",
+      "dataset": "ga_pareri",
+      "table": "mart_esiti_per_sede_tipo",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_sede",
+        "nome_sede",
+        "tipo_provvedimento",
         "esito_provvedimento"
       ]
     },
@@ -1965,6 +1998,28 @@
       ]
     },
     {
+      "slug": "openga_ricorsi_appalto__mart_ricorsi_classificazione",
+      "dataset": "openga_ricorsi_appalto",
+      "table": "mart_ricorsi_classificazione",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "classificazione_ricorso"
+      ]
+    },
+    {
+      "slug": "openga_ricorsi_appalto__mart_ricorsi_sede",
+      "dataset": "openga_ricorsi_appalto",
+      "table": "mart_ricorsi_sede",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "nome_sede"
+      ]
+    },
+    {
       "slug": "openga_ricorsi_appalto__mart_ricorsi_sede_classificazione",
       "dataset": "openga_ricorsi_appalto",
       "table": "mart_ricorsi_sede_classificazione",
@@ -1978,6 +2033,27 @@
       ]
     },
     {
+      "slug": "openga_ricorsi_appalto__mart_ricorsi_settore",
+      "dataset": "openga_ricorsi_appalto",
+      "table": "mart_ricorsi_settore",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "settore"
+      ]
+    },
+    {
+      "slug": "openga_ricorsi_appalto__mart_ricorsi_sintesi",
+      "dataset": "openga_ricorsi_appalto",
+      "table": "mart_ricorsi_sintesi",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
+    },
+    {
       "slug": "openga_ricorsi_appalto__mart_ricorsi_territorio_settore",
       "dataset": "openga_ricorsi_appalto",
       "table": "mart_ricorsi_territorio_settore",
@@ -1987,6 +2063,17 @@
         "anno",
         "provincia",
         "settore"
+      ]
+    },
+    {
+      "slug": "openga_ricorsi_appalto__mart_top_gare_cig",
+      "dataset": "openga_ricorsi_appalto",
+      "table": "mart_top_gare_cig",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "rank"
       ]
     }
   ],

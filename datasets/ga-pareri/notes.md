@@ -25,6 +25,12 @@ Il clean fonde tutto in un unico `raw_input.csv`; l'anno analitico è
 | 2025 | 1.341 |
 | 2026 (parziale) | 1.592 |
 
+## Mart
+
+- `mart_esiti_per_sede`: grano `anno × codice_sede × esito_provvedimento`.
+- `mart_esiti_per_tipo`: grano `anno × tipo_provvedimento × esito_provvedimento`.
+- `mart_esiti_per_sede_tipo`: grano `anno × codice_sede × nome_sede × tipo_provvedimento × esito_provvedimento`, per il drill-down sede × tipo × esito.
+
 ## Cautele
 
 - `ESITO_PROVVEDIMENTO` per i pareri usa un vocabolario più ampio del contenzioso

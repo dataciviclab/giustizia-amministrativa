@@ -1,10 +1,17 @@
 """Appalti Pubblici — Contenzioso sugli appalti con CIG."""
 
-import streamlit as st
-import pandas as pd
 import plotly.graph_objects as go
-from lab_connectors.formatters import fmt_num, fmt_pct
-from sources import YEAR_DEFAULT, YEARS, query_appalti
+import streamlit as st
+from lab_connectors.formatters import fmt_num
+from sources import (
+    YEAR_DEFAULT,
+    YEARS,
+    load_appalti_kpi,
+    load_appalti_per_classificazione,
+    load_appalti_per_sede,
+    load_appalti_per_settore,
+    load_appalti_top_gare,
+)
 
 st.title("🏗️ Appalti Pubblici")
 st.markdown("Ricorsi in materia d'appalto con codice CIG — joinabile con ANAC.")
@@ -12,14 +19,7 @@ st.markdown("Ricorsi in materia d'appalto con codice CIG — joinabile con ANAC.
 year = st.selectbox("Anno", YEARS, index=YEARS.index(YEAR_DEFAULT))
 
 # ── KPI ────────────────────────────────────────────────────────────
-df_kpi = query_appalti(f"""
-    SELECT
-        COUNT(*) AS n_ricorsi,
-        COUNT(DISTINCT codice_cig) AS n_gare,
-        SUM(CASE WHEN importo_complessivo_gara > 0 AND importo_complessivo_gara < 1000000000 THEN importo_complessivo_gara ELSE NULL END) AS importo_totale
-    FROM clean_input
-    WHERE anno = {year}
-""", year)
+df_kpi = load_appalti_kpi(year)
 
 if df_kpi.empty or df_kpi.iloc[0]["n_ricorsi"] == 0:
     st.warning("Nessun dato appalti disponibile per quest'anno.")
@@ -42,14 +42,7 @@ col_left, col_right = st.columns(2)
 
 with col_left:
     st.subheader("Ricorsi per sede")
-    df_sede = query_appalti(f"""
-        SELECT nome_sede, COUNT(*) AS n_ricorsi
-        FROM clean_input
-        WHERE anno = {year}
-        GROUP BY nome_sede
-        ORDER BY n_ricorsi DESC
-        LIMIT 15
-    """, year)
+    df_sede = load_appalti_per_sede(year)
 
     if not df_sede.empty:
         fig = go.Figure()
@@ -69,14 +62,7 @@ with col_left:
 
 with col_right:
     st.subheader("Per classificazione")
-    df_class = query_appalti(f"""
-        SELECT classificazione_ricorso, COUNT(*) AS n_ricorsi
-        FROM clean_input
-        WHERE anno = {year}
-        GROUP BY classificazione_ricorso
-        ORDER BY n_ricorsi DESC
-        LIMIT 15
-    """, year)
+    df_class = load_appalti_per_classificazione(year)
 
     if not df_class.empty:
         fig2 = go.Figure()
@@ -98,22 +84,7 @@ with col_right:
 st.markdown("---")
 st.subheader("Top gare per importo")
 
-df_gare = query_appalti(f"""
-    SELECT
-        codice_cig,
-        oggetto_gara,
-        importo_complessivo_gara,
-        nome_sede,
-        denominazione_amministrazione_appaltante,
-        provincia,
-        settore
-    FROM clean_input
-    WHERE anno = {year} AND codice_cig IS NOT NULL
-        AND importo_complessivo_gara > 0
-        AND importo_complessivo_gara < 1000000000
-    ORDER BY importo_complessivo_gara DESC
-    LIMIT 20
-""", year)
+df_gare = load_appalti_top_gare(year)
 
 if not df_gare.empty:
     df_gare["importo_fmt"] = df_gare["importo_complessivo_gara"].apply(
@@ -138,13 +109,7 @@ if not df_gare.empty:
 st.markdown("---")
 st.subheader("Per settore")
 
-df_settore = query_appalti(f"""
-    SELECT settore, COUNT(*) AS n_ricorsi
-    FROM clean_input
-    WHERE anno = {year} AND settore IS NOT NULL
-    GROUP BY settore
-    ORDER BY n_ricorsi DESC
-""", year)
+df_settore = load_appalti_per_settore(year)
 
 if not df_settore.empty:
     fig3 = go.Figure()

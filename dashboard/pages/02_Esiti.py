@@ -1,25 +1,17 @@
 """Esiti Ricorsi — Tasso accoglimento per materia e sede."""
 
-import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-from lab_connectors.formatters import fmt_num, fmt_pct
-from sources import YEAR_DEFAULT, YEARS, query_definiti, query_cross, load_mart
+import streamlit as st
+from lab_connectors.formatters import fmt_num
+from sources import YEAR_DEFAULT, YEARS, load_esiti_definiti, load_mart
 
 st.title("⚖️ Esiti dei Ricorsi")
 
 year = st.selectbox("Anno", YEARS, index=YEARS.index(YEAR_DEFAULT))
 
 # ── KPI esiti ──────────────────────────────────────────────────────
-df_esiti = query_definiti(f"""
-    SELECT
-        esito_provvedimento,
-        SUM(numero_ricorsi_definiti) AS totale
-    FROM clean_input
-    WHERE anno = {year}
-    GROUP BY esito_provvedimento
-    ORDER BY totale DESC
-""", year)
+df_esiti = load_esiti_definiti(year)
 
 if df_esiti.empty:
     st.warning("Nessun dato disponibile.")

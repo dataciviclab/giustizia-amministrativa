@@ -25,6 +25,14 @@
 - L'`ANNO_DEPOSITO_RICORSO` nei file recenti può includere ricorsi depositati in anni precedenti
 - Grano: ricorso × CIG; lo stesso `(sede, numero_ricorso)` può avere CIG diversi (un ricorso può riguardare più gare/lotti)
 
+## Mart
+
+- `mart_ricorsi_sintesi`: grano `anno`, KPI ricorsi/gare/importo.
+- `mart_ricorsi_sede`: grano `anno × nome_sede`.
+- `mart_ricorsi_classificazione`: grano `anno × classificazione_ricorso`.
+- `mart_ricorsi_settore`: grano `anno × settore`.
+- `mart_top_gare_cig`: top 20 gare per importo per anno (rank).
+
 ## Chiave clean
 
 - Grano naturale: ricorso × CIG → `[anno, codice_sede, numero_ricorso, codice_cig, occorrenza]`. Le 87 coppie duplicate su `[anno, codice_sede, numero_ricorso, codice_cig]` (attributi di gara/SA varianti o righe ripetute) sono distinte da `occorrenza`.

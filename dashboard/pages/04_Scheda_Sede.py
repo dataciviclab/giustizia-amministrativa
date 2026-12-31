@@ -1,10 +1,9 @@
 """Scheda Sede — Profilo completo di ogni sede della giustizia amministrativa."""
 
-import streamlit as st
-import pandas as pd
 import plotly.graph_objects as go
+import streamlit as st
 from lab_connectors.formatters import fmt_num, fmt_pct
-from sources import YEAR_DEFAULT, YEARS, load_mart, query_cross
+from sources import YEAR_DEFAULT, YEARS, load_esiti_materie_sede, load_mart
 
 st.title("🏛️ Scheda Sede")
 
@@ -66,18 +65,7 @@ if not df_sede_all.empty:
 st.markdown("---")
 st.subheader("Tasso accoglimento per materia")
 
-df_materie_sede = query_cross(f"""
-    SELECT
-        classificazione_ricorso,
-        SUM(accoglimenti) AS accoglimenti,
-        SUM(rigetti) AS rigetti,
-        SUM(pervenuti) AS pervenuti
-    FROM clean_input
-    WHERE nome_sede = '{sede}' AND classificazione_ricorso IS NOT NULL
-    GROUP BY classificazione_ricorso
-    HAVING SUM(pervenuti) >= 10
-    ORDER BY pervenuti DESC
-""", years=(year,))
+df_materie_sede = load_esiti_materie_sede(sede, year)
 
 if not df_materie_sede.empty:
     df_materie_sede["tasso_accoglimento"] = (

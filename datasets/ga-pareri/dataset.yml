@@ -54,8 +54,12 @@ mart:
     sql: sql/mart_esiti_sede.sql
   - name: mart_esiti_per_tipo
     sql: sql/mart_esiti_tipo.sql
+  - name: mart_esiti_per_sede_tipo
+    sql: sql/mart_esiti_sede_tipo.sql
   required_tables:
   - mart_esiti_per_sede
+  - mart_esiti_per_tipo
+  - mart_esiti_per_sede_tipo
   validate:
     table_rules:
       mart_esiti_per_sede:
@@ -74,6 +78,16 @@ mart:
           - esito_provvedimento
           - totale
         primary_key: [anno, tipo_provvedimento, esito_provvedimento]
+        min_rows: 5
+      mart_esiti_per_sede_tipo:
+        required_columns:
+          - anno
+          - codice_sede
+          - nome_sede
+          - tipo_provvedimento
+          - esito_provvedimento
+          - totale
+        primary_key: [anno, codice_sede, nome_sede, tipo_provvedimento, esito_provvedimento]
         min_rows: 5
 
 validation:

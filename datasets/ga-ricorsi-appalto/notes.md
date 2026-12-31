@@ -31,7 +31,7 @@
 - `mart_ricorsi_sede`: grano `anno × nome_sede`.
 - `mart_ricorsi_classificazione`: grano `anno × classificazione_ricorso`.
 - `mart_ricorsi_settore`: grano `anno × settore`.
-- `mart_top_gare_cig`: top 20 gare per importo per anno (rank).
+- `mart_top_gare_cig`: top 20 gare per importo per anno (rank), con tie-break deterministico su `codice_cig, nome_sede, oggetto_gara` in caso di pari importo al cutoff.
 
 ## Chiave clean
 
